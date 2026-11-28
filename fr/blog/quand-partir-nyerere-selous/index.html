@@ -198,5 +198,5 @@ function toggleMenu(){var m=document.getElementById('site-menu');if(!m)return;va
 function sendForm(f,cb){var d=new FormData(f);var b=f.querySelector('button[type=submit]');if(b){b.disabled=true;b.style.opacity=.6}
 fetch(f.action,{method:'POST',body:d,headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){cb(j&&(j.success===true||j.success==='true'),j)}).catch(function(){cb(false)}).finally(function(){if(b){b.disabled=false;b.style.opacity=1}var p=f.querySelector('.form-msg');if(p)setTimeout(function(){p.scrollIntoView({behavior:'smooth',block:'center'})},50)})}
 </script>
-</body>
+<script data-goatcounter="https://lemara.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
 </html>

@@ -307,5 +307,5 @@ function toggleMenu(){var m=document.getElementById('site-menu');if(!m)return;va
 function sendForm(f,cb){var d=new FormData(f);var b=f.querySelector('button[type=submit]');if(b){b.disabled=true;b.style.opacity=.6}
 fetch(f.action,{method:'POST',body:d,headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){cb(j&&(j.success===true||j.success==='true'),j)}).catch(function(){cb(false)}).finally(function(){if(b){b.disabled=false;b.style.opacity=1}var p=f.querySelector('.form-msg');if(p)setTimeout(function(){p.scrollIntoView({behavior:'smooth',block:'center'})},50)})}
 </script><script>document.getElementById('home-form').addEventListener('submit',function(e){e.preventDefault();var f=this;sendForm(f,function(ok){var p=f.querySelector('.form-msg');p.hidden=false;p.textContent=ok?"Thank you! Your message has been sent. Leepa or the team will reply within 24 hours, unless they are out in the bush.":"Sorry, the message could not be sent. Please write to info@lemaraecocamp.com or WhatsApp us.";if(ok)f.reset()})});</script>
-</body>
+<script data-goatcounter="https://lemara.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
 </html>
