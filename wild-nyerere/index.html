@@ -78,7 +78,7 @@ footer{padding:40px 5vw;font-size:13px;text-align:center;opacity:.8}
 <script data-goatcounter="https://lemara.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
-<nav><a class="logo" href="/"><img src="/assets/logo.png" alt="Lemara"></a><a class="btn" href="/book/?stay=WNF">Book your stay</a></nav>
+<nav><a class="logo" href="/"><img src="/assets/logo.png" alt="Lemara"></a><a class="btn" href="#book">Book your stay</a></nav>
 
 <header class="hero">
  <div>
@@ -90,7 +90,7 @@ footer{padding:40px 5vw;font-size:13px;text-align:center;opacity:.8}
    <p>In Tanzania for the holidays? 4 nights for the price of 3: from US$ 795 per person, all included.</p>
    <small>For stays starting between 20 December 2026 and 10 January 2027, subject to availability.</small>
   </div>
-  <a class="btn" href="/book/?stay=WNF">Check my dates</a> <span class="nopay">No payment now · reply within 24 h</span>
+  <a class="btn" href="#book">Check my dates</a> <span class="nopay">No payment now · reply within 24 h</span>
   <p class="rating">5.0 on Google · 4.9 Tripadvisor Travellers' Choice · 9.2 Booking.com Traveller Review Award</p>
  </div>
  <img src="/assets/homestay.jpg" alt="Leepa and Ole, smiling in red shukas" style="object-position:52% 30%">
@@ -168,7 +168,7 @@ footer{padding:40px 5vw;font-size:13px;text-align:center;opacity:.8}
    <p class="inc">Included: 3 nights full board<span data-festive> + 1 free night</span> · 1 full-day game drive (open-roof 4x4, driver-guide, park fees) · walking safari · forest walk with Leepa · hot springs by bike · sundowner · transfer from Ngerengere (or Kisaki). Soft and alcoholic drinks not included.</p>
    <p class="price">US$ 795<span>per person, two sharing a banda</span></p>
    <p class="inc" data-festive><b>Festive offer:</b> a 4th night free, full board, for stays starting 20 Dec – 10 Jan.</p>
-   <a class="btn" href="/book/?stay=WNF">Book your stay</a>
+   <a class="btn" href="#book">Book your stay</a>
   </div>
   <img src="/assets/gamedrive.jpg" alt="Game drive in Nyerere">
  </div>
@@ -190,25 +190,13 @@ footer{padding:40px 5vw;font-size:13px;text-align:center;opacity:.8}
  <div class="wrap">
   <p class="kicker">Book through our website</p>
   <h2 class="big">Tell us your dates.</h2>
-  <p>Leepa or the team usually reply within 24 hours, unless they are out in the bush!</p>
-  <div class="sent" id="sent">Thank you! Your request has reached Lemara. We will reply by email within 24 hours.</div>
-  <form id="f" action="https://formsubmit.co/info@lemaraecocamp.com" method="POST">
-   <input type="hidden" name="_subject" value="Wild Nyerere with Leepa · enquiry from the Instagram page">
-   <input type="hidden" name="_template" value="table">
-   <input type="hidden" name="_next" value="https://lemaraecocamp.com/wild-nyerere/?sent=1#book">
-   <input type="hidden" name="source" id="src" value="">
-   <input type="hidden" name="offer" id="offer" value="">
-   <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-   <div class="row2"><label>Name<input name="name" required></label><label>Email<input name="email" type="email" required></label></div>
-   <div class="row"><label>Arrival<input name="arrival" type="date" required></label><label>Nights<input name="nights" id="nights" type="number" min="2" value="3"></label><label>Guests<input name="guests" type="number" min="1" max="8" value="2"></label><label>Phone / WhatsApp<input name="phone" type="tel" placeholder="optional"></label></div>
-   <label>How will you travel?<select name="how_will_you_travel"><option>SGR train to Ngerengere</option><option>Car transfer from Dar es Salaam</option><option>TAZARA train to Kisaki</option><option>I'd like advice</option></select></label>
-   <label>Anything we should know? <span style="opacity:.6">(optional)</span><textarea name="message" rows="3" placeholder="Where are you now, children, food preferences…"></textarea></label>
-   <div><button class="btn" type="submit">Request my stay</button><p class="nopay" style="margin:12px 0 0">No payment now. We confirm availability by email within 24 hours.</p><p class="rating" style="margin-top:10px">5.0 Google · 4.9 Tripadvisor Travellers' Choice · 9.2 Booking.com Traveller Review Award</p></div>
-  </form>
+  <p>Pick your arrival date: we hold your banda and Leepa or the team confirm within 24 hours, unless they are out in the bush!</p>
+  <div id="lemara-booking" data-mode="direct" data-lang="en" data-stay="WNF" style="margin-top:28px"></div>
+  <p class="rating" style="margin-top:18px">5.0 Google · 4.9 Tripadvisor Travellers' Choice · 9.2 Booking.com Traveller Review Award</p>
  </div>
 </section>
 
-<div class="sticky"><a href="/book/?stay=WNF" id="stickyA">Check my dates · 4th night free</a></div>
+<div class="sticky"><a href="#book" id="stickyA">Check my dates · 4th night free</a></div>
 <footer>Lemara Eco Camp · Kisaki, Morogoro Region, Tanzania · operated by Lenguka's Travel Ltd, registered with the Tanzania Tourist Board · <a href="/">lemaraecocamp.com</a></footer>
 
 <script>
@@ -217,14 +205,14 @@ footer{padding:40px 5vw;font-size:13px;text-align:center;opacity:.8}
  var live=Date.now()<Date.parse('2027-01-10T23:59:59+03:00');
  document.querySelectorAll('[data-festive]').forEach(function(e){if(!live)e.remove()});
  document.querySelectorAll('[data-regular]').forEach(function(e){if(live)e.remove()});
- if(live){document.getElementById('nights').value=4;document.getElementById('hk').textContent='In Tanzania for the holidays?'}else{document.getElementById('stickyA').textContent='Check my dates'}
- var d=document.querySelector('input[name=arrival]');d.min=new Date().toISOString().slice(0,10);
+ if(live){var hk=document.getElementById('hk');if(hk)hk.textContent='In Tanzania for the holidays?'}else{document.getElementById('stickyA').textContent='Check my dates'}
  var bk=document.getElementById('book'),st=document.querySelector('.sticky');
  if('IntersectionObserver' in window)new IntersectionObserver(function(e){st.style.visibility=e[0].isIntersecting?'hidden':'visible'}).observe(bk);
- document.getElementById('offer').value=live?'Festive: 4th night free':'';
- document.getElementById('src').value=(q.get('utm_source')||'direct')+' / '+(q.get('utm_campaign')||'');
- if(q.get('sent')){document.getElementById('sent').style.display='block';document.getElementById('f').style.display='none'}
 })();
 </script>
+<link rel="stylesheet" href="/booking/booking.css?v=05609ce2">
+<script src="/booking/config.js?v=1979831b"></script>
+<script src="/booking/booking-data.js?v=5a77fab7"></script>
+<script src="/booking/booking.js?v=7a6c265c"></script>
 </body>
 </html>

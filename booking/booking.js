@@ -259,6 +259,7 @@
   // start
   root.textContent = L.loading;
   var params = new URLSearchParams(location.search);
+  if (!params.get('stay') && root.getAttribute('data-stay')) params.set('stay', root.getAttribute('data-stay'));
   if (params.get('stay')) st.stay = params.get('stay');
   var t0 = new Date(), tEnd = new Date(t0.getFullYear(), t0.getMonth() + 6, 1);
   // Show the last known data at once (saved in this browser), then refresh it from the server.
