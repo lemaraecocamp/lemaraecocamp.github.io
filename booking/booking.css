@@ -67,3 +67,5 @@
 .lb-day.nostart{opacity:.38;cursor:not-allowed}
 .lb-day.full{opacity:1}
 .lb-unit{display:block;font-size:12.5px;color:#7A7466;margin-top:2px}
+select.lb-what{width:100%;font-size:16px;padding:12px;margin-bottom:12px}
+.lb-choice.lb-detail{cursor:default}

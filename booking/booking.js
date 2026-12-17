@@ -89,23 +89,30 @@
     return section(2, L.guestsT, [el('div', { class: 'lb-row' }, [num(L.adults, 'adults', 1, 8), num(L.children, 'children', 0, 6)])]);
   }
 
+  function chooseStay(code) {
+    if (!code) { st.stay = ''; st.transfer = ''; }
+    else { st.stay = code; st.board = 'FB'; st.extras = {}; if (st.transfer && ['T_NGE', 'T_KIS', 'T_DAR'].indexOf(st.transfer) < 0) st.transfer = ''; if (!st.transfer) st.transfer = 'T_NGE'; }
+    autoRooms(); render(); requote();
+  }
   function stepWhat() {
     var list = el('div', { class: 'lb-choices' });
-    var on = !st.stay;
-    var nightsInput = el('input', { type: 'number', min: 1, max: 21, value: st.nights, onchange: function () { st.nights = Math.max(1, Math.min(21, parseInt(this.value, 10) || 1)); autoRooms(); render(); requote(); } });
-    var boardSel = el('select', { onchange: function () { st.board = this.value; render(); requote(); } }, ['FB', 'HB', 'BB'].map(function (b) { var o = el('option', { value: b }, [L[b]]); if (st.board === b) o.selected = true; return o; }));
-    list.appendChild(el('div', { class: 'lb-choice lb-relax' + (on ? ' on' : ''), onclick: function (e) { if (on || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return; st.stay = ''; st.transfer = ''; autoRooms(); render(); requote(); } }, [
-      el('span', { class: 'lb-ch-t' }, [L.nightsOnly]), el('span', { class: 'lb-ch-i' }, [L.nightsOnlyTxt]),
-      on ? el('div', { class: 'lb-row' }, [el('label', {}, [L.nightsLbl, nightsInput]), el('label', {}, [L.board, boardSel])]) : null
-    ]));
-    cat.stays.forEach(function (s) {
-      var on = st.stay === s.code;
-      list.appendChild(el('button', { type: 'button', class: 'lb-choice' + (on ? ' on' : ''), onclick: function () { st.stay = s.code; st.board = 'FB'; st.extras = {}; if (st.transfer && st.transfer !== 'T_NGE' && st.transfer !== 'T_KIS' && st.transfer !== 'T_DAR') st.transfer = ''; if (!st.transfer) st.transfer = 'T_NGE'; autoRooms(); render(); requote(); } }, [
-        el('span', { class: 'lb-ch-t' }, [s.name]),
+    // order: first stay (Wild Nyerere), then Relax, then the other stays
+    var opts = [];
+    cat.stays.forEach(function (s, i) { opts.push({ code: s.code, label: s.name + ' · ' + s.nights + ' ' + L.nights + ' · ' + money(s.price) + ' ' + (s.pricing === 'per_family' ? L.perFamily : L.perPerson) }); if (i === 0) opts.push({ code: '', label: L.nightsOnly }); });
+    if (!cat.stays.length) opts.push({ code: '', label: L.nightsOnly });
+    var sel = el('select', { class: 'lb-what', onchange: function () { chooseStay(this.value); } }, opts.map(function (o) { var x = el('option', { value: o.code }, [o.label]); if (st.stay === o.code) x.selected = true; return x; }));
+    list.appendChild(sel);
+    if (!st.stay) {
+      var nightsInput = el('input', { type: 'number', min: 1, max: 21, value: st.nights, onchange: function () { st.nights = Math.max(1, Math.min(21, parseInt(this.value, 10) || 1)); autoRooms(); render(); requote(); } });
+      var boardSel = el('select', { onchange: function () { st.board = this.value; render(); requote(); } }, ['FB', 'HB', 'BB'].map(function (b) { var o = el('option', { value: b }, [L[b]]); if (st.board === b) o.selected = true; return o; }));
+      list.appendChild(el('div', { class: 'lb-choice lb-detail on' }, [el('span', { class: 'lb-ch-i' }, [L.nightsOnlyTxt]), el('div', { class: 'lb-row' }, [el('label', {}, [L.nightsLbl, nightsInput]), el('label', {}, [L.board, boardSel])])]));
+    } else {
+      var s = cat.stays.filter(function (x) { return x.code === st.stay; })[0];
+      if (s) list.appendChild(el('div', { class: 'lb-choice lb-detail on' }, [
         el('span', { class: 'lb-ch-m' }, [s.nights + ' ' + L.nights + ' · ' + money(s.price) + ' ' + (s.pricing === 'per_family' ? L.perFamily : L.perPerson)]),
         el('span', { class: 'lb-ch-i' }, [s.includes])
       ]));
-    });
+    }
     return section(3, L.step2, [list]);
   }
 
@@ -252,6 +259,8 @@
     cat = c;
     if (c.availability && c.availability.ok) { busy = c.availability.busy; availFrom = c.availability.from; availTo = c.availability.to; }
     if (st.stay && !cat.stays.some(function (s) { return s.code === st.stay; })) st.stay = '';
+    if (!params.get('stay') && cat.stays.length) st.stay = cat.stays[0].code;
+    if (params.get('stay') === 'relax') st.stay = '';
     if (st.stay) st.transfer = 'T_NGE';
     render(); ensureAvail();
   }).catch(function () { root.textContent = 'Sorry, booking is not available right now. Please write to info@lemaraecocamp.com.'; });
