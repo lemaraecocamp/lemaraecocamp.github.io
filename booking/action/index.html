@@ -11,7 +11,8 @@ button.no{background:#8A3F2B}button[disabled]{opacity:.5}#msg{margin-top:22px}</
   var q=new URLSearchParams(location.search), a=q.get('a'), id=q.get('ref')||q.get('email')||'';
   var T={validate:['Confirm booking '+id,'This turns the option green in the calendar and emails the invoice to the client.','Confirm and send the invoice',''],
          decline:['Decline booking '+id,'This frees the rooms and tells the client that we cannot host them on these dates.','Decline this request','no'],
-         approveAgent:['Approve agency','Approve '+id+' as a partner agency.','Approve this agency','']}[a];
+         approveAgent:['Approve agency','Approve '+id+' as a partner agency. They will receive an email to create their password.','Approve this agency',''],
+         declineAgent:['Decline agency','Decline the partner request from '+id+'. They will receive a polite email.','Decline this request','no']}[a];
   var h=document.getElementById('h'),txt=document.getElementById('txt'),go=document.getElementById('go'),msg=document.getElementById('msg');
   if(!T){h.textContent='This link is not valid.';go.remove();return;}
   h.textContent=T[0]; txt.textContent=T[1]; go.textContent=T[2]; if(T[3]) go.className=T[3];

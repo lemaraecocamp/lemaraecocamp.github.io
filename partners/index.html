@@ -18,20 +18,28 @@ th{text-align:left;font-weight:500;background:#ECE5D6;padding:12px 14px}td{paddi
 </style></head>
 <body><div class="top"><span class="brand">Lemara</span><a href="/travel-trade/">Travel trade</a></div>
 <main>
-<section id="lock"><p class="eb">Partner area</p><h1>Lemara trade kit</h1>
-<p>Reserved for registered travel agencies and tour operators. Enter the access code we sent you by email.</p>
-<form id="f" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px"><input id="pw" type="password" placeholder="Access code" autocomplete="current-password" required><button type="submit">Open</button></form>
+<section id="lock"><p class="eb">Partner area</p><h1>Lemara partner area</h1>
+<p>Reserved for registered travel agencies and tour operators. Sign in with your email and password.</p>
+<form id="lf" style="display:flex;flex-direction:column;gap:12px;margin-top:24px;max-width:360px">
+<input id="lemail" type="email" placeholder="Email" autocomplete="username" required>
+<input id="lpass" type="password" placeholder="Password" autocomplete="current-password" required>
+<button type="submit" id="lbtn">Sign in</button></form>
 <p class="err" id="err"></p>
-<p class="small">No access yet? <a href="/travel-trade/">Request it here</a>, we reply within 24 hours.</p></section>
+<p class="small"><a href="#" id="forgotA">Forgot your password?</a></p>
+<form id="ff" hidden style="display:flex;flex-direction:column;gap:12px;max-width:360px"><p class="small" style="margin:0">Enter your email: if it belongs to a partner account, we send you a link to choose a new password.</p>
+<input id="femail" type="email" placeholder="Email" autocomplete="username" required><button type="submit">Send me a link</button></form>
+<p class="small">No account yet? <a href="/travel-trade/#trade-form">Request access here</a>, we reply within 24 hours.</p></section>
+<section id="setpw" hidden><p class="eb">Partner area</p><h1>Create your password</h1>
+<p>Choose a password of at least 8 characters. You will use it with your email to sign in.</p>
+<form id="sf" style="display:flex;flex-direction:column;gap:12px;margin-top:24px;max-width:360px">
+<input id="sp1" type="password" placeholder="New password" autocomplete="new-password" minlength="8" required>
+<input id="sp2" type="password" placeholder="Repeat the password" autocomplete="new-password" minlength="8" required>
+<button type="submit">Save and sign in</button></form><p class="err" id="serr"></p></section>
 <section id="kit" hidden><p class="eb">Partner area · 2027/2028</p><h1>Welcome to the Lemara trade kit</h1>
 <h2 id="book" style="margin-top:18px">Book for your clients</h2>
 <p>Check live availability, see your net rates and request an option. We confirm within 24 hours, then you receive the invoice automatically.</p>
-<div id="kb-sign"><form id="kbf" style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end">
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;flex:1;min-width:220px">Your agency email<input id="kbemail" type="email" required autocomplete="email" style="max-width:none"></label>
-<label id="kbagl" hidden style="display:flex;flex-direction:column;gap:6px;font-size:14px;flex:1;min-width:220px">Agency name<input id="kbagency" type="text" style="max-width:none"></label>
-<button type="submit">Start booking</button></form><p class="err" id="kberr"></p></div>
-<div id="kb-app" hidden><div id="lemara-booking" data-mode="agent"></div>
-<h2 style="font-size:26px">Your bookings</h2><div id="kb-list">Loading…</div><p class="small"><a href="#" id="kbout">Use another email</a></p></div>
+<div id="kb-app"><div id="lemara-booking" data-mode="agent"></div>
+<h2 style="font-size:26px">Your bookings</h2><div id="kb-list">Loading…</div><p class="small"><span id="kbwho"></span> · <a href="#" id="kbout">Sign out</a></p></div>
 <h2 style="margin-top:48px">Your trade kit</h2>
 <p>Everything you need to sell Lemara: our fact sheet, net rates and HD photos. Please sell at the public rate shown on lemaraecocamp.com.</p>
 <div class="cards" id="cards"></div>
@@ -54,7 +62,6 @@ return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(SALT),iterations:IT,hash:
 async function dec(buf){buf=new Uint8Array(buf);return crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},KEY,buf.slice(12))}
 function mb(n){return (n/1048576).toFixed(n>1048576*10?0:1)+' MB'}
 async function open_(pw){KEY=await derive(pw);const d=JSON.parse(new TextDecoder().decode(await dec(b64(BLOB))));
-try{sessionStorage.setItem('lemara_kit',pw)}catch(e){}
 document.getElementById('lock').hidden=true;document.getElementById('kit').hidden=false;
 const c=document.getElementById('cards');d.files.forEach(f=>{const el=document.createElement('div');el.className='card';
 el.innerHTML=`<h3>${f.title}</h3><p>${f.desc} · ${mb(f.size)}</p><button type="button">Download</button>`;
@@ -77,32 +84,44 @@ const u=await getUrl(G[cur].t);im.src=u;im.style.opacity=1;getUrl(G[cur].f).then
 document.addEventListener('click',e=>{if(e.target.id==='lbx'||e.target.id==='lb')document.getElementById('lb').hidden=true;if(e.target.id==='lbnext')showLb(cur+1);if(e.target.id==='lbprev')showLb(cur-1);
 if(e.target.id==='lbdl'){const im=document.getElementById('lbimg');const a=document.createElement('a');a.href=im.dataset.full||im.src;a.download=G[cur].fn;document.body.appendChild(a);a.click();a.remove()}});
 document.addEventListener('keydown',e=>{if(document.getElementById('lb').hidden)return;if(e.key==='Escape')document.getElementById('lb').hidden=true;if(e.key==='ArrowRight')showLb(cur+1);if(e.key==='ArrowLeft')showLb(cur-1)});
-document.getElementById('f').onsubmit=async e=>{e.preventDefault();document.getElementById('err').textContent='';try{await open_(document.getElementById('pw').value.trim())}catch(x){document.getElementById('err').textContent='This code is not valid. Check the email we sent you, or write to info@lemaraecocamp.com.'}};
-try{const s=sessionStorage.getItem('lemara_kit');if(s)open_(s).catch(()=>{})}catch(e){}
+
 </script><link rel="stylesheet" href="/booking/booking.css?v=05609ce2"><script src="/booking/config.js?v=1979831b"></script>
 <script>
 (function(){
 function post(d){return fetch(window.LEMARA_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(function(r){return r.json()})}
 function money(n){return 'US$ '+Number(n).toLocaleString('en-US')}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function start(){document.getElementById('kb-sign').hidden=true;document.getElementById('kb-app').hidden=false;
- if(!window.__kbLoaded){window.__kbLoaded=1;var s=document.createElement('script');s.src='/booking/booking.js?v=6ecb35df';document.body.appendChild(s)}list()}
-function list(){post({a:'agentMe',token:sessionStorage.getItem('lemaraAgent')}).then(function(r){var box=document.getElementById('kb-list');
- if(!r.ok){sessionStorage.removeItem('lemaraAgent');location.reload();return}
+function save(t){try{localStorage.setItem('lemaraAgent',t)}catch(x){}sessionStorage.setItem('lemaraAgent',t)}
+function stored(){try{return localStorage.getItem('lemaraAgent')||sessionStorage.getItem('lemaraAgent')}catch(x){return sessionStorage.getItem('lemaraAgent')}}
+function signout(){try{localStorage.removeItem('lemaraAgent')}catch(x){}sessionStorage.removeItem('lemaraAgent');location.href='/partners/'}
+function enter(kit){return open_(kit).then(function(){document.getElementById('setpw').hidden=true;
+ if(!window.__kbLoaded){window.__kbLoaded=1;var s=document.createElement('script');s.src='/booking/booking.js?v=6ecb35df';document.body.appendChild(s)}list()})}
+function list(){post({a:'agentMe',token:stored()}).then(function(r){var box=document.getElementById('kb-list');
+ if(!r.ok){signout();return}
+ document.getElementById('kbwho').textContent='Signed in as '+(r.agent.agency||'')+' ('+r.agent.email+')';
  if(!r.bookings.length){box.textContent='No bookings yet.';return}
  var h='<table><thead><tr><th>Ref</th><th>Guest</th><th>Arrival</th><th class="n">Nights</th><th class="n">Pax</th><th>Status</th><th class="n">Total</th></tr></thead><tbody>';
  r.bookings.forEach(function(b){h+='<tr><td>'+b.ref+'</td><td>'+esc(b.client)+'</td><td>'+b.arrival+'</td><td class="n">'+b.nights+'</td><td class="n">'+b.pax+'</td><td>'+b.status+(b.status==='OPTION'&&b.expires?' until '+b.expires:'')+(b.invoice?' · '+b.invoice:'')+'</td><td class="n">'+money(b.total)+'</td></tr>'});
  box.innerHTML=h+'</tbody></table>'})}
 document.addEventListener('lemara:booked',list);
-document.getElementById('kbf').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('kberr');err.textContent='';
- var em=document.getElementById('kbemail').value.trim(),ag=document.getElementById('kbagency').value.trim();
- var code='';try{code=sessionStorage.getItem('lemara_kit')||''}catch(x){}
- post({a:'agentCode',email:em,code:code,agency:ag}).then(function(r){
-  if(r.ok){sessionStorage.setItem('lemaraAgent',r.token);try{localStorage.setItem('lemaraAgentEmail',em)}catch(x){}start();return}
-  if(r.error==='agency'){document.getElementById('kbagl').hidden=false;document.getElementById('kbagency').required=true;err.textContent='First time here: please add your agency name.';return}
-  err.textContent=r.error==='signin'?'Please open the partner area again with your access code.':r.error})});
-document.getElementById('kbout').addEventListener('click',function(e){e.preventDefault();sessionStorage.removeItem('lemaraAgent');location.reload()});
-try{var m=localStorage.getItem('lemaraAgentEmail');if(m)document.getElementById('kbemail').value=m}catch(x){}
-if(sessionStorage.getItem('lemaraAgent'))start();
+document.getElementById('kbout').addEventListener('click',function(e){e.preventDefault();signout()});
+var err=document.getElementById('err');
+document.getElementById('lf').addEventListener('submit',function(e){e.preventDefault();err.textContent='';var b=document.getElementById('lbtn');b.disabled=true;b.textContent='Signing in…';
+ post({a:'agentPassword',email:document.getElementById('lemail').value.trim(),password:document.getElementById('lpass').value}).then(function(r){
+  b.disabled=false;b.textContent='Sign in';
+  if(!r.ok){err.textContent=r.error;return}
+  save(r.token);try{localStorage.setItem('lemaraAgentEmail',document.getElementById('lemail').value.trim())}catch(x){}enter(r.kit)}).catch(function(){b.disabled=false;b.textContent='Sign in';err.textContent='Connection problem, please try again.'})});
+document.getElementById('forgotA').addEventListener('click',function(e){e.preventDefault();document.getElementById('ff').hidden=false;document.getElementById('femail').value=document.getElementById('lemail').value});
+document.getElementById('ff').addEventListener('submit',function(e){e.preventDefault();post({a:'agentForgot',email:document.getElementById('femail').value.trim()}).then(function(){
+ document.getElementById('ff').innerHTML='<p class="small" style="margin:0">If this email belongs to a partner account, a link is on its way. Check your inbox (and spam).</p>'})});
+var q=new URLSearchParams(location.search),sp=q.get('setpw');
+if(sp){document.getElementById('lock').hidden=true;document.getElementById('setpw').hidden=false;
+ document.getElementById('sf').addEventListener('submit',function(e){e.preventDefault();var se=document.getElementById('serr');se.textContent='';
+  var p1=document.getElementById('sp1').value,p2=document.getElementById('sp2').value;
+  if(p1!==p2){se.textContent='The two passwords are different.';return}
+  post({a:'agentSetPassword',setpw:sp,password:p1}).then(function(r){if(!r.ok){se.textContent=r.error;return}
+   save(r.token);history.replaceState(null,'','/partners/');enter(r.kit)})})}
+else{try{var m=localStorage.getItem('lemaraAgentEmail');if(m)document.getElementById('lemail').value=m}catch(x){}
+ var t=stored();if(t)post({a:'agentMe',token:t}).then(function(r){if(r.ok&&r.kit){sessionStorage.setItem('lemaraAgent',t);enter(r.kit)}else signout()}).catch(function(){})}
 })();
 </script></body></html>
