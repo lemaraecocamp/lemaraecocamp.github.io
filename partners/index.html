@@ -25,6 +25,14 @@ th{text-align:left;font-weight:500;background:#ECE5D6;padding:12px 14px}td{paddi
 <p class="small">No access yet? <a href="/travel-trade/">Request it here</a>, we reply within 24 hours.</p></section>
 <section id="kit" hidden><p class="eb">Partner area · 2027/2028</p><h1>Welcome to the Lemara trade kit</h1>
 <p>Everything you need to sell Lemara: our fact sheet, net rates and HD photos. Please sell at the public rate shown on lemaraecocamp.com.</p>
+<h2 style="margin-top:28px">Book for your clients</h2>
+<p>Check live availability, see your net rates and request an option. We confirm within 24 hours, then you receive the invoice automatically.</p>
+<div id="kb-sign"><form id="kbf" style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;flex:1;min-width:220px">Your agency email<input id="kbemail" type="email" required autocomplete="email" style="max-width:none"></label>
+<label id="kbagl" hidden style="display:flex;flex-direction:column;gap:6px;font-size:14px;flex:1;min-width:220px">Agency name<input id="kbagency" type="text" style="max-width:none"></label>
+<button type="submit">Start booking</button></form><p class="err" id="kberr"></p></div>
+<div id="kb-app" hidden><div id="lemara-booking" data-mode="agent"></div>
+<h2 style="font-size:26px">Your bookings</h2><div id="kb-list">Loading…</div><p class="small"><a href="#" id="kbout">Use another email</a></p></div>
 <div class="cards" id="cards"></div>
 <h2>Partner rates · 25% below rack</h2>
 <div style="background:#B5562E;color:#F5F0E6;padding:14px 18px;margin-bottom:14px"><strong style="letter-spacing:.06em">NEW FOR 2027 · 25% OFF RACK FOR ALL OUR PARTNERS</strong><br><span id="promoterm"></span> Crossed-out figures are our rack (public) rates.</div>
@@ -34,14 +42,6 @@ th{text-align:left;font-weight:500;background:#ECE5D6;padding:12px 14px}td{paddi
 <div id="gal"></div>
 <h2>Packaged stays · net rates</h2><table><thead><tr><th>Stay</th><th class="n">Nights</th><th class="n">Public</th><th class="n">Net</th></tr></thead><tbody id="pk"></tbody></table>
 <p class="small">Per person, 2 sharing a family banda (Family Wild: per family). Full board, listed activities, park fees and station transfer included. Room and activity rates à la carte are in the rate sheet.</p>
-<h2>Book for your clients</h2>
-<p>Check live availability, see your net rates and request an option. We confirm within 24 hours, then you receive the invoice automatically.</p>
-<div id="kb-sign"><form id="kbf" style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end">
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;flex:1;min-width:220px">Your agency email<input id="kbemail" type="email" required autocomplete="email" style="max-width:none"></label>
-<label id="kbagl" hidden style="display:flex;flex-direction:column;gap:6px;font-size:14px;flex:1;min-width:220px">Agency name<input id="kbagency" type="text" style="max-width:none"></label>
-<button type="submit">Start booking</button></form><p class="err" id="kberr"></p></div>
-<div id="kb-app" hidden><div id="lemara-booking" data-mode="agent"></div>
-<h2 style="font-size:26px">Your bookings</h2><div id="kb-list">Loading…</div><p class="small"><a href="#" id="kbout">Use another email</a></p></div>
 <p class="small" style="margin-top:28px">Prefer to write? <a href="mailto:info@lemaraecocamp.com">info@lemaraecocamp.com</a> or WhatsApp <a href="https://wa.me/255686456970">+255 686 45 69 70</a>.</p></section>
 </main>
 <div id="lb" hidden><img id="lbimg" alt=""><div class="bar"><button type="button" class="ghost" id="lbprev">‹ Previous</button><button type="button" id="lbdl">Download full size</button><button type="button" class="ghost" id="lbnext">Next ›</button><button type="button" class="ghost" id="lbx">Close</button></div></div>
