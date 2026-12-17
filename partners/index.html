@@ -78,14 +78,14 @@ if(e.target.id==='lbdl'){const im=document.getElementById('lbimg');const a=docum
 document.addEventListener('keydown',e=>{if(document.getElementById('lb').hidden)return;if(e.key==='Escape')document.getElementById('lb').hidden=true;if(e.key==='ArrowRight')showLb(cur+1);if(e.key==='ArrowLeft')showLb(cur-1)});
 document.getElementById('f').onsubmit=async e=>{e.preventDefault();document.getElementById('err').textContent='';try{await open_(document.getElementById('pw').value.trim())}catch(x){document.getElementById('err').textContent='This code is not valid. Check the email we sent you, or write to info@lemaraecocamp.com.'}};
 try{const s=sessionStorage.getItem('lemara_kit');if(s)open_(s).catch(()=>{})}catch(e){}
-</script><link rel="stylesheet" href="/booking/booking.css?v=eea80e45"><script src="/booking/config.js?v=1979831b"></script>
+</script><link rel="stylesheet" href="/booking/booking.css?v=943ca959"><script src="/booking/config.js?v=1979831b"></script>
 <script>
 (function(){
 function post(d){return fetch(window.LEMARA_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(function(r){return r.json()})}
 function money(n){return 'US$ '+Number(n).toLocaleString('en-US')}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function start(){document.getElementById('kb-sign').hidden=true;document.getElementById('kb-app').hidden=false;
- if(!window.__kbLoaded){window.__kbLoaded=1;var s=document.createElement('script');s.src='/booking/booking.js?v=a3c706db';document.body.appendChild(s)}list()}
+ if(!window.__kbLoaded){window.__kbLoaded=1;var s=document.createElement('script');s.src='/booking/booking.js?v=2079b061';document.body.appendChild(s)}list()}
 function list(){post({a:'agentMe',token:sessionStorage.getItem('lemaraAgent')}).then(function(r){var box=document.getElementById('kb-list');
  if(!r.ok){sessionStorage.removeItem('lemaraAgent');location.reload();return}
  if(!r.bookings.length){box.textContent='No bookings yet.';return}
