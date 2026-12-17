@@ -85,7 +85,7 @@ function post(d){return fetch(window.LEMARA_API,{method:'POST',headers:{'Content
 function money(n){return 'US$ '+Number(n).toLocaleString('en-US')}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function start(){document.getElementById('kb-sign').hidden=true;document.getElementById('kb-app').hidden=false;
- if(!window.__kbLoaded){window.__kbLoaded=1;var s=document.createElement('script');s.src='/booking/booking.js?v=7a6c265c';document.body.appendChild(s)}list()}
+ if(!window.__kbLoaded){window.__kbLoaded=1;var s=document.createElement('script');s.src='/booking/booking.js?v=a80b8db6';document.body.appendChild(s)}list()}
 function list(){post({a:'agentMe',token:sessionStorage.getItem('lemaraAgent')}).then(function(r){var box=document.getElementById('kb-list');
  if(!r.ok){sessionStorage.removeItem('lemaraAgent');location.reload();return}
  if(!r.bookings.length){box.textContent='No bookings yet.';return}
