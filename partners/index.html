@@ -34,7 +34,15 @@ th{text-align:left;font-weight:500;background:#ECE5D6;padding:12px 14px}td{paddi
 <div id="gal"></div>
 <h2>Packaged stays · net rates</h2><table><thead><tr><th>Stay</th><th class="n">Nights</th><th class="n">Public</th><th class="n">Net</th></tr></thead><tbody id="pk"></tbody></table>
 <p class="small">Per person, 2 sharing a family banda (Family Wild: per family). Full board, listed activities, park fees and station transfer included. Room and activity rates à la carte are in the rate sheet.</p>
-<h2>Book or ask</h2><p>Write to <a href="mailto:info@lemaraecocamp.com">info@lemaraecocamp.com</a> or WhatsApp <a href="https://wa.me/255686456970">+255 686 45 69 70</a> with the dates, number of guests and your agency name.</p></section>
+<h2>Book for your clients</h2>
+<p>Check live availability, see your net rates and request an option. We confirm within 24 hours, then you receive the invoice automatically.</p>
+<div id="kb-sign"><form id="kbf" style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;flex:1;min-width:220px">Your agency email<input id="kbemail" type="email" required autocomplete="email" style="max-width:none"></label>
+<label id="kbagl" hidden style="display:flex;flex-direction:column;gap:6px;font-size:14px;flex:1;min-width:220px">Agency name<input id="kbagency" type="text" style="max-width:none"></label>
+<button type="submit">Start booking</button></form><p class="err" id="kberr"></p></div>
+<div id="kb-app" hidden><div id="lemara-booking" data-mode="agent"></div>
+<h2 style="font-size:26px">Your bookings</h2><div id="kb-list">Loading…</div><p class="small"><a href="#" id="kbout">Use another email</a></p></div>
+<p class="small" style="margin-top:28px">Prefer to write? <a href="mailto:info@lemaraecocamp.com">info@lemaraecocamp.com</a> or WhatsApp <a href="https://wa.me/255686456970">+255 686 45 69 70</a>.</p></section>
 </main>
 <div id="lb" hidden><img id="lbimg" alt=""><div class="bar"><button type="button" class="ghost" id="lbprev">‹ Previous</button><button type="button" id="lbdl">Download full size</button><button type="button" class="ghost" id="lbnext">Next ›</button><button type="button" class="ghost" id="lbx">Close</button></div></div>
 <script>
@@ -70,4 +78,30 @@ if(e.target.id==='lbdl'){const im=document.getElementById('lbimg');const a=docum
 document.addEventListener('keydown',e=>{if(document.getElementById('lb').hidden)return;if(e.key==='Escape')document.getElementById('lb').hidden=true;if(e.key==='ArrowRight')showLb(cur+1);if(e.key==='ArrowLeft')showLb(cur-1)});
 document.getElementById('f').onsubmit=async e=>{e.preventDefault();document.getElementById('err').textContent='';try{await open_(document.getElementById('pw').value.trim())}catch(x){document.getElementById('err').textContent='This code is not valid. Check the email we sent you, or write to info@lemaraecocamp.com.'}};
 try{const s=sessionStorage.getItem('lemara_kit');if(s)open_(s).catch(()=>{})}catch(e){}
+</script><link rel="stylesheet" href="/booking/booking.css"><script src="/booking/config.js"></script>
+<script>
+(function(){
+function post(d){return fetch(window.LEMARA_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(function(r){return r.json()})}
+function money(n){return 'US$ '+Number(n).toLocaleString('en-US')}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function start(){document.getElementById('kb-sign').hidden=true;document.getElementById('kb-app').hidden=false;
+ if(!window.__kbLoaded){window.__kbLoaded=1;var s=document.createElement('script');s.src='/booking/booking.js';document.body.appendChild(s)}list()}
+function list(){post({a:'agentMe',token:sessionStorage.getItem('lemaraAgent')}).then(function(r){var box=document.getElementById('kb-list');
+ if(!r.ok){sessionStorage.removeItem('lemaraAgent');location.reload();return}
+ if(!r.bookings.length){box.textContent='No bookings yet.';return}
+ var h='<table><thead><tr><th>Ref</th><th>Guest</th><th>Arrival</th><th class="n">Nights</th><th class="n">Pax</th><th>Status</th><th class="n">Total</th></tr></thead><tbody>';
+ r.bookings.forEach(function(b){h+='<tr><td>'+b.ref+'</td><td>'+esc(b.client)+'</td><td>'+b.arrival+'</td><td class="n">'+b.nights+'</td><td class="n">'+b.pax+'</td><td>'+b.status+(b.status==='OPTION'&&b.expires?' until '+b.expires:'')+(b.invoice?' · '+b.invoice:'')+'</td><td class="n">'+money(b.total)+'</td></tr>'});
+ box.innerHTML=h+'</tbody></table>'})}
+document.addEventListener('lemara:booked',list);
+document.getElementById('kbf').addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('kberr');err.textContent='';
+ var em=document.getElementById('kbemail').value.trim(),ag=document.getElementById('kbagency').value.trim();
+ var code='';try{code=sessionStorage.getItem('lemara_kit')||''}catch(x){}
+ post({a:'agentCode',email:em,code:code,agency:ag}).then(function(r){
+  if(r.ok){sessionStorage.setItem('lemaraAgent',r.token);try{localStorage.setItem('lemaraAgentEmail',em)}catch(x){}start();return}
+  if(r.error==='agency'){document.getElementById('kbagl').hidden=false;document.getElementById('kbagency').required=true;err.textContent='First time here: please add your agency name.';return}
+  err.textContent=r.error==='signin'?'Please open the partner area again with your access code.':r.error})});
+document.getElementById('kbout').addEventListener('click',function(e){e.preventDefault();sessionStorage.removeItem('lemaraAgent');location.reload()});
+try{var m=localStorage.getItem('lemaraAgentEmail');if(m)document.getElementById('kbemail').value=m}catch(x){}
+if(sessionStorage.getItem('lemaraAgent'))start();
+})();
 </script></body></html>
