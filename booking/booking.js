@@ -104,7 +104,6 @@
         el('span', { class: 'lb-ch-i' }, [s.includes])
       ]));
     }
-    if (cat.stays[0]) stayCard(cat.stays[0]);
     var on = !st.stay;
     var nightsInput = el('input', { type: 'number', min: 1, max: 21, value: st.nights, onchange: function () { st.nights = Math.max(1, Math.min(21, parseInt(this.value, 10) || 1)); autoRooms(); render(); requote(); } });
     var boardSel = el('select', { onchange: function () { st.board = this.value; render(); requote(); } }, ['FB', 'HB', 'BB'].map(function (b) { var o = el('option', { value: b }, [L[b]]); if (st.board === b) o.selected = true; return o; }));
@@ -112,7 +111,7 @@
       el('span', { class: 'lb-ch-t' }, [L.nightsOnly]), el('span', { class: 'lb-ch-i' }, [L.nightsOnlyTxt]),
       on ? el('div', { class: 'lb-row' }, [el('label', {}, [L.nightsLbl, nightsInput]), el('label', {}, [L.board, boardSel])]) : null
     ]));
-    cat.stays.slice(1).forEach(stayCard);
+    cat.stays.forEach(stayCard);
     return section(3, L.step2, [list]);
   }
 
@@ -262,7 +261,6 @@
     if (firstStay) {
       firstStay = false;
       if (st.stay && !cat.stays.some(function (s) { return s.code === st.stay; })) st.stay = '';
-      if (!params.get('stay') && cat.stays.length) st.stay = cat.stays[0].code;
       if (params.get('stay') === 'relax') st.stay = '';
       if (st.stay) st.transfer = 'T_NGE';
     }
