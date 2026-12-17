@@ -103,7 +103,7 @@
     var list = el('div', { class: 'lb-choices' });
     function stayCard(s) {
       var on = st.stay === s.code;
-      list.appendChild(el('button', { type: 'button', class: 'lb-choice' + (s.validFrom ? ' lb-offer' : '') + (on ? ' on' : ''), onclick: function () { st.stay = s.code; st.board = 'FB'; if (s.pricing === 'per_family') { st.adults = 2; st.children = 2; } st.extras = {}; if (st.transfer && st.transfer !== 'T_NGE' && st.transfer !== 'T_KIS' && st.transfer !== 'T_DAR') st.transfer = ''; if (!st.transfer) st.transfer = 'T_NGE'; autoRooms(); render(); requote(); } }, [
+      list.appendChild(el('button', { type: 'button', class: 'lb-choice' + (s.validFrom ? ' lb-offer' : '') + (on ? ' on' : ''), onclick: function () { var wasFam = isFamily(); st.stay = s.code; st.board = 'FB'; if (s.pricing === 'per_family') { st.adults = 2; st.children = 2; } else if (wasFam) { st.adults = 2; st.children = 0; } st.extras = {}; if (st.transfer && st.transfer !== 'T_NGE' && st.transfer !== 'T_KIS' && st.transfer !== 'T_DAR') st.transfer = ''; if (!st.transfer) st.transfer = 'T_NGE'; autoRooms(); render(); requote(); } }, [
         s.validFrom ? el('span', { class: 'lb-badge' }, [L.offerFor + ' ' + new Date(s.validFrom + 'T12:00').toLocaleDateString(LANG, { day: 'numeric', month: 'short' }) + ' – ' + new Date(s.validTo + 'T12:00').toLocaleDateString(LANG, { day: 'numeric', month: 'short', year: 'numeric' })]) : null,
         el('span', { class: 'lb-ch-t' }, [s.name]),
         el('span', { class: 'lb-ch-m' }, [s.nights + ' ' + L.nights + ' · ' + money(s.price) + ' ' + (s.pricing === 'per_family' ? L.perFamily : L.perPerson)]),
@@ -113,7 +113,7 @@
     var on = !st.stay;
     var nightsInput = el('input', { type: 'number', min: 1, max: 21, value: st.nights, onchange: function () { st.nights = Math.max(1, Math.min(21, parseInt(this.value, 10) || 1)); autoRooms(); render(); requote(); } });
     var boardSel = el('select', { onchange: function () { st.board = this.value; render(); requote(); } }, ['FB', 'HB', 'BB'].map(function (b) { var o = el('option', { value: b }, [L[b]]); if (st.board === b) o.selected = true; return o; }));
-    list.appendChild(el('div', { class: 'lb-choice lb-relax' + (on ? ' on' : ''), onclick: function (e) { if (on || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return; st.stay = ''; st.transfer = ''; autoRooms(); render(); requote(); } }, [
+    list.appendChild(el('div', { class: 'lb-choice lb-relax' + (on ? ' on' : ''), onclick: function (e) { if (on || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return; if (isFamily()) { st.adults = 2; st.children = 0; } st.stay = ''; st.transfer = ''; autoRooms(); render(); requote(); } }, [
       el('span', { class: 'lb-ch-t' }, [L.nightsOnly]), el('span', { class: 'lb-ch-i' }, [L.nightsOnlyTxt]),
       on ? el('div', { class: 'lb-row' }, [el('label', {}, [L.nightsLbl, nightsInput]), el('label', {}, [L.board, boardSel])]) : null
     ]));
