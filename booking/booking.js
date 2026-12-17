@@ -192,7 +192,7 @@
   function stepContact() {
     var f = el('form', { class: 'lb-form', onsubmit: submit });
     function inp(name, label, type, req) { return el('label', {}, [label + (req ? ' *' : ''), el('input', { name: name, type: type || 'text', required: req ? 'required' : null, value: st.c[name] || '', oninput: function () { st.c[name] = this.value; } })]); }
-    f.appendChild(el('div', { class: 'lb-row' }, MODE === 'agent' ? [inp('name', L.guestName, 'text', true), inp('phone', L.phone, 'tel', true)] : [inp('name', L.name, 'text', true), inp('email', L.email, 'email', true)]));
+    f.appendChild(el('div', { class: 'lb-row' }, MODE === 'agent' ? [inp('name', L.guestName, 'text', true), inp('phone', L.phone, 'tel', false)] : [inp('name', L.name, 'text', true), inp('email', L.email, 'email', true)]));
     if (MODE !== 'agent') f.appendChild(el('div', { class: 'lb-row' }, [inp('phone', L.phone, 'tel', true), inp('country', L.country)]));
     var ta = el('textarea', { name: 'message', rows: 3, oninput: function () { st.c.message = this.value; } }); ta.value = st.c.message || ''; f.appendChild(el('label', {}, [L.message, ta]));
     f.appendChild(el('input', { type: 'text', name: 'website', style: 'display:none', tabindex: '-1', autocomplete: 'off' }));
