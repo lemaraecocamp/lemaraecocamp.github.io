@@ -72,3 +72,4 @@ select.lb-what{width:100%;font-size:16px;padding:12px;margin-bottom:12px}
 .lb-choice.lb-offer{border-color:#8A3F2B}
 .lb-badge{display:inline-block;align-self:flex-start;background:#8A3F2B;color:#F5F0E6;font-size:12px;letter-spacing:.06em;padding:4px 9px;border-radius:2px;margin-bottom:8px}
 .lb-room.maxed{opacity:.45}
+.lb-loading{animation:lbpulse 1.2s ease-in-out infinite}@keyframes lbpulse{50%{opacity:.4}}

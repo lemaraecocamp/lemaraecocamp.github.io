@@ -139,11 +139,12 @@
       var startOk = free > 0 && canStart(key, n);
       var known = availFrom && key >= availFrom && key < availTo;
       var cls = 'lb-day' + (key <= today ? ' past' : !known ? ' unk' : free === 0 ? ' full' : free < cat.rooms.length ? ' some' : ' all') + (key > today && free > 0 && !startOk ? ' nostart' : '') + (sel.indexOf(key) >= 0 ? ' sel' : '');
-      grid.appendChild(el('button', { type: 'button', class: cls, 'data-d': key, title: free > 0 && !startOk ? L.noStart : null, disabled: key <= today || !startOk ? 'disabled' : null, onclick: function () { st.arrival = this.getAttribute('data-d'); autoRooms(); render(); requote(); } }, [String(d)]));
+      grid.appendChild(el('button', { type: 'button', class: cls, 'data-d': key, title: free > 0 && !startOk ? L.noStart : null, disabled: key <= today || !startOk || !known ? 'disabled' : null, onclick: function () { st.arrival = this.getAttribute('data-d'); autoRooms(); render(); requote(); } }, [String(d)]));
     }
     wrap.appendChild(grid);
     wrap.appendChild(el('p', { class: 'lb-legend' }, [el('i', { class: 'all' }), L.allCal + '  ', el('i', { class: 'some' }), L.someCal + '  ', el('i', { class: 'full' }), L.fullCal]));
-    if (!st.arrival) wrap.appendChild(el('p', { class: st.moved ? 'lb-err' : 'lb-hint' }, [st.moved ? L.moved : L.pickDates]));
+    if (!availFrom) wrap.appendChild(el('p', { class: 'lb-hint lb-loading' }, [L.loading]));
+    else if (!st.arrival) wrap.appendChild(el('p', { class: st.moved ? 'lb-err' : 'lb-hint' }, [st.moved ? L.moved : L.pickDates]));
     if (st.arrival) wrap.appendChild(el('p', { class: 'lb-dates' }, [fmt(st.arrival) + ' → ' + fmt(addDays(st.arrival, n)) + ' · ' + n + ' ' + (n > 1 ? L.nights : L.night)]));
     return section(1, L.step1, [wrap]);
   }
@@ -272,10 +273,14 @@
     if (st.arrival && !canStart(st.arrival, nightsSel())) { st.arrival = ''; st.rooms = []; }
     render(); shown = true;
   }
-  if (MODE !== 'agent') try {
-    var saved = JSON.parse(localStorage.getItem(cacheKey) || 'null');
-    if (saved && saved.t > Date.now() - 864e5 && saved.c && saved.c.ok) apply(saved.c);
-  } catch (e) {}
+  if (MODE !== 'agent') {
+    try {
+      var saved = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+      if (saved && saved.t > Date.now() - 864e5 && saved.c && saved.c.ok) apply(saved.c);
+    } catch (e) {}
+    // first visit: show stays and prices at once (built into the site); dates unlock when availability arrives
+    if (!shown && window.LEMARA_SNAP && window.LEMARA_SNAP[LANG]) apply(JSON.parse(JSON.stringify(window.LEMARA_SNAP[LANG])));
+  }
   api('init', { from: ymd(t0), to: ymd(tEnd) }, 'GET').then(function (c) {
     if (!c.ok) throw new Error(c.error);
     if (MODE !== 'agent') try { localStorage.setItem(cacheKey, JSON.stringify({ t: Date.now(), c: c })); } catch (e) {}
