@@ -254,14 +254,28 @@
   var params = new URLSearchParams(location.search);
   if (params.get('stay')) st.stay = params.get('stay');
   var t0 = new Date(), tEnd = new Date(t0.getFullYear(), t0.getMonth() + 6, 1);
-  api('init', { from: ymd(t0), to: ymd(tEnd) }, 'GET').then(function (c) {
-    if (!c.ok) throw new Error(c.error);
+  // Show the last known data at once (saved in this browser), then refresh it from the server.
+  var cacheKey = 'lemaraInit:' + LANG, firstStay = true, shown = false;
+  function apply(c) {
     cat = c;
     if (c.availability && c.availability.ok) { busy = c.availability.busy; availFrom = c.availability.from; availTo = c.availability.to; }
-    if (st.stay && !cat.stays.some(function (s) { return s.code === st.stay; })) st.stay = '';
-    if (!params.get('stay') && cat.stays.length) st.stay = cat.stays[0].code;
-    if (params.get('stay') === 'relax') st.stay = '';
-    if (st.stay) st.transfer = 'T_NGE';
-    render(); ensureAvail();
-  }).catch(function () { root.textContent = 'Sorry, booking is not available right now. Please write to info@lemaraecocamp.com.'; });
+    if (firstStay) {
+      firstStay = false;
+      if (st.stay && !cat.stays.some(function (s) { return s.code === st.stay; })) st.stay = '';
+      if (!params.get('stay') && cat.stays.length) st.stay = cat.stays[0].code;
+      if (params.get('stay') === 'relax') st.stay = '';
+      if (st.stay) st.transfer = 'T_NGE';
+    }
+    if (st.arrival && !canStart(st.arrival, nightsSel())) { st.arrival = ''; st.rooms = []; }
+    render(); shown = true;
+  }
+  if (MODE !== 'agent') try {
+    var saved = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+    if (saved && saved.t > Date.now() - 864e5 && saved.c && saved.c.ok) apply(saved.c);
+  } catch (e) {}
+  api('init', { from: ymd(t0), to: ymd(tEnd) }, 'GET').then(function (c) {
+    if (!c.ok) throw new Error(c.error);
+    if (MODE !== 'agent') try { localStorage.setItem(cacheKey, JSON.stringify({ t: Date.now(), c: c })); } catch (e) {}
+    apply(c); ensureAvail(); if (st.arrival) requote();
+  }).catch(function () { if (!shown) root.textContent = 'Sorry, booking is not available right now. Please write to info@lemaraecocamp.com.'; });
 })();
